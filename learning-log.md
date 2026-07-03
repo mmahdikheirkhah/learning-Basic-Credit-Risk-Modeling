@@ -170,19 +170,161 @@ block (using the [template](#template)) when you start that topic.
 
 ### Module 0 — Orientation & setup {#m0}
 
-#### 0.1 How this program works {#m0-how}
-Priority: CORE | Prior: — | Status: [NOT STARTED]
-Ref: (added when assigned)
+### 0.1 How this program works {#m0-how}
+Priority: CORE | Prior: — | Status: [MASTERED]
+- Learn date: 2026-07-03
+- Note: Orientation/procedural — no audit. Daily loop: assign -> learn ->
+  summarize -> review -> resolve -> night audit -> document. Weekly + module +
+  final audits; resurface queue for weak items.
 
-#### 0.2 Python setup & datasets {#m0-setup}
-Priority: CORE | Prior: SKIM | Status: [NOT STARTED]
-Ref: (added when assigned)
+### 0.2 Python setup & datasets {#m0-setup}
+Priority: CORE | Prior: SKIM | Status: [MASTERED]
+- Learn date: 2026-07-03
+- Toolkit: pandas, numpy, scikit-learn, statsmodels; later: optbinning
+  (WOE/IV/scorecards), lifelines (survival, M6).
+- Primary dataset: German Credit (Statlog) — 1000 applicants, good/bad + 20
+  features. Covers scoring/WOE/classification/performance/PD (M1,3,4,5,7).
+  - UCI id 144 (fetch via ucimlrepo):
+    https://archive.ics.uci.edu/ml/datasets/statlog+(german+credit+data)
+  - Kaggle CSV: https://www.kaggle.com/datasets/uciml/german-credit
+  - Licence: CC BY 4.0
+- LGD (M8) & EAD (M9): German Credit has no loss/recovery data — add a
+  recovery/exposure dataset when we reach those modules.
+- Ref: setup complete — toolkit + German Credit chosen; #m0-setup.
 
 ### Module 1 — Credit scoring foundations {#m1}
 
-#### 1.1 What is credit risk & credit scoring {#m1-intro}
-Priority: CORE | Prior: — | Status: [NOT STARTED]
-Ref: (added when assigned)
+### 1.1 What is credit risk & credit scoring {#m1-intro}
+Priority: CORE | Prior: — | Status: [IN PROGRESS]
+
+- Learn date: 2026-07-03
+- Night-audit date:
+- Mastery: —/4
+- Prior-knowledge note: does expected-loss work at Ålandsbanken; PD/default not
+  new. Focus objectives on formal definitions + score<->PD relationship + course
+  vocabulary.
+
+Resources
+- Video: Credit risk modelling - an introduction
+  (https://www.youtube.com/watch?v=NSfxb5hM3_g) — short series-opener overview.
+- Reading: Altair - Introduction to Credit Scoring, Part One
+  (https://altair.com/blog/articles/credit-scoring-series-part-one-introduction-to-credit-scoring)
+  — defines scoring; application vs behavioral; scorecard/logistic idea.
+- Optional: ListenData - A Complete Guide to Credit Risk Modelling
+  (https://www.listendata.com/2019/08/credit-risk-modelling.html) — broader overview.
+- Ref: intro to credit risk + credit scoring; score<->PD; #m1-intro.
+
+Learning objectives (coach-set)
+- [x] Define credit risk; who bears it and why banks care.
+- [x] Explain what credit scoring is and what a score represents.
+- [x] Relate score to probability of default (higher score = lower PD).
+- [x] Explain good/bad framing and why a default definition is needed.
+- [x] Distinguish application vs behavioral scoring (high level).
+
+My summary
+- Video summary:
+  - Credit risk = risk of loss when a borrower doesn't pay. Definitions vary:
+    broad (default + downgrade + spread-widening) vs narrow (pure non-payment
+    loss). Usually a bank's single biggest risk.
+  - Modelling splits into counterparty risk (creditworthiness of one entity)
+    and portfolio risk (interaction/correlation across many exposures).
+  - Counterparty methods: qualitative (ratings-agency style) and quantitative -
+    parametric (logistic/GLM, discriminant analysis), non-parametric (KNN, SVM,
+    decision trees, random forest), structural (Merton, KMV), and migration
+    (rating-transition based). [Map to Modules 2 / 4 / 7.]
+- Document summary:
+  - Credit scoring = a data-driven (statistics + ML) estimate of how likely a
+    customer is to default, expressed as a single score.
+  - Lets lenders make fast, consistent decisions: accept/reject, credit limits,
+    interest rates, loan terms.
+  - Different scores at different lifecycle stages: application (new applicants),
+    behavioral (existing customers), collections (likelihood a delinquent
+    customer repays).
+
+Coach review
+- Confirmed understanding:
+  - Obj 1: broad vs narrow credit risk; banks' largest risk.
+  - Obj 2: scoring = data-driven default-likelihood estimate -> score -> decisions.
+  - Obj 5: application vs behavioral (+ collections) scoring.
+- Misunderstandings:
+
+| ID            | Description | Status | Resolved |
+  |---------------|-------------|--------|----------|
+  | M-m1-intro-01 | Score vs decision: model outputs continuous score; yes/no comes from a cutoff. Form differs, not output type. | [RESOLVED] | 2026-07-03 |
+  | M-m1-intro-02 | Direction fix: A1 (safest) -> LOW PD (~0.00-0.02, often <0.01), not 0.9-1.0. Higher PD = worse. | [RESOLVED] | 2026-07-03 |
+  | M-m1-intro-03 | Default definition creates good/bad LABEL = training target (Phase A); calibrated score = PD (not "EDP"). | [RESOLVED] | 2026-07-03 |
+
+- Notes: video taxonomy (structural / classifiers / migration / portfolio) is
+  correct but belongs to Modules 2 / 4 / 7 and beyond — not tested at 1.1.
+
+
+Night audit (2026-07-03) — scores: 2,2,3,2,3,3 /4
+
+**Q1 (Basic — Understand) — 2/4 — NEEDS REVIEW (M-m1-intro-04)**
+Q: Define credit risk in a sentence or two. Then explain the difference between
+   the broad and narrow definitions.
+- Gap: broad/narrow is about scope of EVENTS (default + downgrade +
+  spread-widening vs non-payment only), not industries. Core one-line definition
+  was fuzzy.
+- Model answer: Credit risk = risk of economic loss when a borrower fails to
+  make full and timely payments (defaults). Narrow = loss from non-payment only.
+  Broad = adds losses from credit deterioration short of default (downgrade,
+  spread-widening) that cut the exposure's value even before a missed payment.
+
+**Q2 (Basic — Understand) — 2/4 — NEEDS REVIEW (M-m1-intro-05)**
+Q: What is credit scoring, and what does a credit score actually represent?
+- Gap: didn't state plainly what a score REPRESENTS; folded PD-calibration into
+  the definition of scoring (they're separate steps).
+- Model answer: Credit scoring = process of estimating how likely a customer is
+  to default and expressing it as a score, via statistical/ML models on
+  historical data. A score represents a data-driven estimate of creditworthiness
+  — a rank-ordering of default risk. Calibrating it to a 0-1 PD is a later step.
+
+**Q3 (Basic — Understand) — 3/4 — PASS**
+Q: Name the two main credit score types across the customer lifecycle; say in
+   one line what each is for and which customers it applies to.
+- Model answer: Application score — new applicants; estimates default risk from
+  application + bureau data to decide accept/reject and terms. Behavioral score —
+  existing customers; estimates default risk from account behavior (repayment,
+  delinquency, usage) to manage limits, over-limit handling, new products.
+
+**Q4 (Medium — Analyze) — 2/4 — NEEDS REVIEW (M-m1-intro-06)**
+Q: A model outputs 0.83. A colleague says "that's ~83% chance of default, reject
+   them." Is he right? Explain what's going on, and what would need to be true
+   for 0.83 to be read as a PD.
+- Gap: direction flipped in example (weak grade C -> 0.1 PD should be HIGH);
+  recession detour irrelevant; didn't state the "must be calibrated to 0-1 AND
+  direction-correct" condition.
+- Model answer: He's confusing a score with a PD. 0.83 is a raw score; its
+  meaning depends on the scale/direction. If higher = safer, 0.83 likely means
+  LOW risk — opposite of his read. For 0.83 to be a PD it must be a calibrated
+  0-1 output oriented so the number IS the default probability. Score = ranking;
+  PD = calibrated probability.
+
+**Q5 (Medium — Apply) — 3/4 — PASS**
+Q: Walk through the two-phase flow: (1) in training, where does the good/bad
+   label come from and what role does the default definition play? (2) in
+   scoring, a new customer arrives — what does the model output and what turns
+   it into a PD?
+- Model answer: Training — fix a default definition (e.g. 90+ DPD in a window);
+  apply to historical customers to stamp good/bad; that flag is the target. The
+  definition matters because it CREATES the label — change it, change what's
+  predicted. Scoring — model outputs a continuous score (risk ranking);
+  calibrate to 0-1 for PD; optionally bucket into grades.
+
+**Q6 (Hard — Evaluate) — 3/4 — PASS**
+Q: A manager proposes fixing "too many approved customers later default" by
+   moving the default definition from 90 to 180 DPD, so fewer count as
+   defaulters. Evaluate this. What happens to the good/bad labels — does it
+   reduce real losses or just move numbers?
+- Model answer: Cosmetic. 90 -> 180 DPD relabels history: former "bad"
+  customers become "good" on the same population, so the measured default rate
+  drops mechanically. Retrain and the model approves more people — including
+  slow-paying, high-risk borrowers now hidden in the "good" class. Real cash
+  losses are unchanged or worse; only the reported number improved. Renaming the
+  event doesn't change borrower behavior.
+
+Sign-off: NOT yet — resolve M-04/05/06 first.
 
 #### 1.2 Retail vs corporate; application vs behavioral scoring {#m1-types}
 Priority: CORE | Prior: — | Status: [NOT STARTED]
