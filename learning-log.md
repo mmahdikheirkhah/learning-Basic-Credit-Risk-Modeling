@@ -505,8 +505,87 @@ Misunderstandings:
 
 <a id="m1-approaches"></a>
 ### 1.3 Scoring approaches (statistical, expert, agency, shadow)
-
-Priority: CORE · Prior: — · Status: [NOT STARTED] · Mastery: —/4 · Ref: added when assigned
+Priority: CORE · Prior: — · Status: [IN PROGRESS]
+ 
+- Learn date: 2026-07-05
+- Night-audit date:
+- Mastery: —/4
+- Prior-knowledge note: statistical/prediction approach already covered in
+  1.1-1.2 — light. Focus on expert-based, agency rating, shadow rating. Key
+  synthesis: approach choice follows from data availability (LDP angle).
+**Resources**
+ 
+- Video: Credit Rating Agencies Explained: Moody's, S&P & Fitch
+  (https://www.youtube.com/watch?v=KdfPTXu5pOk) — agency-rating approach;
+  investment vs speculative grade.
+- Reading (primary): DataMiningApps - What is the shadow rating approach?
+  (https://www.dataminingapps.com/2016/09/what-is-the-shadow-rating-approach-in-a-corporate-credit-risk-modeling-context/)
+  — Baesens' group; predict the rating (not default); white-box; agency-independence.
+- Optional: Wall Street Prep - Credit Rating
+  (https://www.wallstreetprep.com/knowledge/credit-rating/) — agency ratings in text.
+- Optional: Zanders - A comprehensive guide to Credit Rating Modelling
+  (https://zandersgroup.com/en/insights/blog/a-comprehensive-guide-to-credit-rating-modelling/)
+  — quantitative vs expert-judgment balance.
+- Ref: four approaches; approach choice follows data availability; shadow = predict
+  agency rating for LDPs.
+**Learning objectives (coach-set)**
+ 
+- [x] Name + one-line each of the four approaches (statistical, expert, agency, shadow).
+- [x] Explain the expert-based approach and when it's used (little/no default data).
+- [x] Explain the agency rating approach (Big Three; investment vs speculative grade).
+- [x] Explain the shadow rating approach and why LDPs use it.
+- [x] Tie together: approach choice follows from data availability (defaults vs ratings).
+**My summary**
+ 
+- Video summary:
+  - Agency ratings: the Big Three (Moody's, S&P, Fitch) issue letter-grade
+    opinions of creditworthiness; AAA/Aaa = safest, lowest risk. The scale splits
+    into investment grade (at/above BBB-/Baa3, low distress risk) and speculative
+    grade (below BBB- — "high-yield"/"junk", higher default risk, higher interest).
+- Document summary:
+  - Four ways to assign a creditworthiness assessment:
+    - Statistical/prediction: build a data-driven model to predict default
+      (the scoring from 1.1-1.2). Needs plenty of default data.
+    - Expert-based: experts set the variables, weights, and rules from experience
+      (quant + qual). Used when data is too thin to train a model (common in
+      corporate).
+    - Agency rating: use external ratings from a third party (S&P, Moody's, Fitch).
+    - Shadow rating: the bank builds an internal model to predict the AGENCY
+      RATING (not default), using obligor data + their existing ratings. Used for
+      low-default portfolios (LDPs) — large corporates, banks, sovereigns — where
+      defaults are too rare to model statistically but ratings are available.
+      White-box side-benefit: shows how each characteristic drives the rating, so
+      it can advise on improving a rating and makes the bank agency-independent
+      over time.
+  - Synthesis: the approach follows from data availability — plenty of defaults
+    -> statistical; too few defaults but ratings available -> shadow; little of
+    either -> expert (or use agency ratings directly).
+**Coach review**
+ 
+- Confirmed understanding:
+  - Obj 1: four approaches named with correct one-line each.
+  - Obj 2: expert-based = human judgment (quant + qual) when data is too thin;
+    common in corporate.
+  - Obj 3: agency ratings = third-party letter grades; investment vs speculative
+    ("junk") divide at BBB-/Baa3 (added via M-02).
+  - Obj 4: shadow-rating mechanics right (model obligor data + existing ratings);
+    purpose corrected to "predict the rating for LDPs" (via M-01).
+  - Obj 5: approach choice follows data availability.
+- Micro-refinement (not a gap): shadow rating is for "too few defaults", not
+  literally "no defaults" — defaults are so rare the statistical model can't learn.
+Misunderstandings:
+ 
+| ID                 | Description | Status | Resolved |
+|--------------------|-------------|--------|----------|
+| M-m1-approaches-01 | Shadow rating PURPOSE: a BANK tool for when there are too few defaults to fit a PD model (LDP = low-default portfolio); it predicts the AGENCY RATING instead of default. Not for helping companies raise scores; "advice on improving the rating" is a minor white-box side-benefit. | [RESOLVED] | 2026-07-05 |
+| M-m1-approaches-02 | Agency scale: investment-grade vs speculative ("junk"/high-yield) divide, cutoff at BBB-/Baa3; AAA = safest. | [RESOLVED] | 2026-07-05 |
+ 
+**Night audit**
+ 
+- (pending — runs with the Module 1 close-out: resurface warm-up + 1.3 audit)
+**Sign-off**
+ 
+- [ ] Topic mastered — date:
 
 ---
 
@@ -795,3 +874,11 @@ appeared.
 - **Heterogeneity / heterogeneous** — members of a group being dissimilar; heterogeneous borrowers (e.g. companies) can't share one pooled estimate and must be judged individually. — SV: *heterogenitet / heterogen*
 - **Name-by-name** — assessing each borrower individually, one at a time ("name" = a single borrower/counterparty, esp. a company), as opposed to pooled/portfolio modeling. — SV: *namn för namn* / bedömning av varje motpart individuellt
 - **Within-segment homogeneity** — members of a pool share similar *default risk* (well-approximated by low feature distance within the segment) and are roughly independent of each other; this is what makes one pooled PD/LGD/EAD valid. Distinct from the spread across the whole book. — SV: *homogenitet inom segment*
+
+### Terms from 1.3
+
+- **Credit rating** — a rating agency's letter-grade opinion of a borrower's creditworthiness (e.g. AAA … D). — SV: *kreditbetyg / rating* (rating agency = *kreditvärderingsinstitut*)
+- **Low-default portfolio (LDP)** — a portfolio with very few defaults (large corporates, banks, sovereigns), so a statistical PD model can't be fit; you model the rating instead. — SV: *portfölj med få fallissemang* (LDP usually kept in English)
+- **Investment grade** — the safer half of the rating scale, at/above BBB- (Baa3): low risk of distress. — SV: *investment grade* (kept in English; ~ *hög kreditvärdighet*)
+- **Speculative grade / high-yield / junk** — the riskier half, below BBB-: higher default risk, higher interest. — SV: *high yield / spekulativ klass* (junk bonds = *skräpobligationer*)
+- **Notch** — one step on the rating scale (e.g. A+ to A). — SV: *steg (på ratingskalan)*
